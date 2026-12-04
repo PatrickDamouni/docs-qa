@@ -1,3 +1,5 @@
+/** Agent tables. Kept in code (not a .sql file) so it ships with the serverless bundle. */
+export const AGENT_SCHEMA_SQL = `
 -- Inbox agent: customer emails in, proposed actions out. Nothing executes without approval.
 
 CREATE TABLE IF NOT EXISTS inbox_messages (
@@ -50,3 +52,4 @@ CREATE TABLE IF NOT EXISTS agent_runs (
   latency_ms  INTEGER NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+`;

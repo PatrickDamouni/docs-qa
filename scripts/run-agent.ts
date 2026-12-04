@@ -4,7 +4,7 @@
  *   AGENT_PROVIDER=anthropic pnpm agent:run all  # every email on Claude Haiku
  */
 import { getPool } from "../src/lib/db";
-import { runAgent } from "../agent/run";
+import { runAgent } from "../src/agent/run";
 
 async function main(): Promise<void> {
   const pool = getPool();

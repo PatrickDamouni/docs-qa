@@ -54,7 +54,8 @@ export default function Home() {
     <main className="mx-auto w-full max-w-[720px] px-5 pb-24 pt-12 sm:pt-20">
       <header className="mb-10">
         <p className="text-sm text-muted">
-          Harlow Springs Home Services <span className="text-rule">/</span> heating, cooling & plumbing
+          Harlow Springs Home Services <span className="text-rule">/</span>{" "}
+          <a href="/inbox" className="underline underline-offset-4 hover:text-ink">Inbox agent demo</a>
         </p>
         <h1 className="mt-3 text-[2rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[2.5rem]">
           Ask anything about our prices, policies and warranty.
