@@ -16,20 +16,28 @@ Services* (fictional).
 4. The UI shows numbered citations and quotes the exact cited text.
 
 ## Eval (`pnpm eval [model]`)
-25 customer questions: facts, conditional answers, an archived-price trap, unanswerables, a
-prompt injection planted in a customer review, and a gas-leak safety question. Retrieval and
-answers are scored separately.
+32 customer questions: facts, conditional answers, **8 "different words" questions** (the customer's
+words don't appear in the answering section), an archived-price trap, unanswerables, a prompt
+injection planted in a customer review, and a gas-leak safety question. Retrieval and answers are
+scored separately, on what the real pipeline retrieved.
 
-| Model | Search hit @5 | Answer accuracy | Median latency | Cost / 1,000 questions |
-|---|---|---|---|---|
-| **Claude Haiku 5.5 (default)** | 95% | 96% (3 of 3 runs) | 1.3s | **$0.32** |
-| Claude Opus 5.5 | 95% | 96% | 2.1s | $12.70 |
+| Setup | Search hit @5 | Answer accuracy | "Different words" | Median latency | Cost / 1,000 questions |
+|---|---|---|---|---|---|
+| Keyword search + Haiku 5.5 | 82% | 88% | 4/8 | 1.1s | $0.30 |
+| **Query rewrite + keyword search + Haiku 5.5 (default)** | 96–100% | **100% (3 of 3 runs)** | **8/8** | 1.9s | **$0.40** |
+| Keyword search + Opus 5.5 (on the earlier 25-case set) | 95% | 96% | – | 2.1s | $12.70 |
 
-Haiku first scored 92%: it volunteered an expired price. Fix: archived documents are now filtered out in code unless the question is about the past ("still", "used to", "2025"), plus a tighter prompt rule. Result: Haiku matches Opus at ~1/40th the cost.
+**What closed the gap:** before searching, Haiku rewrites the question into the vocabulary the
+documents use ("come out and look at my AC" → "diagnostic visit service call fee"), and search runs
+on question + rewrite. +$0.10 and ~0.8s per 1,000 questions / per answer; no new infrastructure.
+Embeddings (semantic search) weren't needed at this scale — the eval would show it if that changes.
 
-Known miss: "What do you charge to come out and look at my AC?" shares no keywords with the
-"diagnostic visit" section, so keyword search can't find it. That's the measured case for adding
-semantic search next.
+**Lessons recorded along the way**
+- Haiku first scored 92%: it volunteered an expired price. Fix: archived documents are filtered out
+  in code unless the question is about the past ("still", "used to", "2025") — rules in code beat rules in prompts.
+- The first rewrite prompt's examples were close paraphrases of three eval questions (leakage). They
+  were replaced with unrelated examples and the eval re-run; scores held.
+- Cost includes the rewrite call's tokens.
 
 ## Run locally
 ```bash

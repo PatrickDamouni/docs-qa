@@ -151,7 +151,8 @@ function AnswerTicket({ question, result }: { question: string; result: AnswerRe
   for (const seg of result.segments)
     for (const c of seg.citations) {
       const list = quotes.get(c.sourceIndex) ?? [];
-      if (!list.includes(c.citedText.trim())) list.push(c.citedText.trim());
+      const clean = c.citedText.trim().replace(/^-\s*/, ""); // drop list-item dashes from quotes
+      if (!list.includes(clean)) list.push(clean);
       quotes.set(c.sourceIndex, list);
     }
 

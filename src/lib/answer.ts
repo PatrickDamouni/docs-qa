@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { searchChunks, type SearchHit } from "./search";
+import { retrieve } from "./retrieve";
+import type { SearchHit } from "./search";
 
 export type Citation = { sourceIndex: number; citedText: string };
 export type AnswerSegment = { text: string; citations: Citation[] };
@@ -48,7 +49,8 @@ export async function answerQuestion(question: string): Promise<AnswerResult> {
   const started = Date.now();
   // Archived documents are kept out of the model's view unless the question is about the past,
   // so it can't volunteer an expired price. Enforced here in code, not just in the prompt.
-  const allHits = await searchChunks(question, 6);
+  const retrieval = await retrieve(question, 6);
+  const allHits = retrieval.hits;
   const hits = (ASKS_ABOUT_PAST.test(question) ? allHits : allHits.filter((h) => !h.archived)).slice(0, 5);
   const sources: Source[] = hits.map((h, index) => ({
     index,
@@ -66,7 +68,7 @@ export async function answerQuestion(question: string): Promise<AnswerResult> {
       sources: [],
       answered: false,
       model,
-      usage: { inputTokens: 0, outputTokens: 0 },
+      usage: { inputTokens: retrieval.inputTokens, outputTokens: retrieval.outputTokens },
       latencyMs: Date.now() - started,
     };
   }
@@ -107,7 +109,11 @@ export async function answerQuestion(question: string): Promise<AnswerResult> {
     sources,
     answered,
     model: response.model,
-    usage: { inputTokens: response.usage.input_tokens, outputTokens: response.usage.output_tokens },
+    // Includes the query-rewrite call (same model family/price) so cost per question is honest.
+    usage: {
+      inputTokens: response.usage.input_tokens + retrieval.inputTokens,
+      outputTokens: response.usage.output_tokens + retrieval.outputTokens,
+    },
     latencyMs: Date.now() - started,
   };
 }

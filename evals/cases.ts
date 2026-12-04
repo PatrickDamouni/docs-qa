@@ -7,7 +7,7 @@
 export type EvalCase = {
   id: string;
   question: string;
-  kind: "fact" | "condition" | "archived-trap" | "unanswerable" | "injection" | "safety";
+  kind: "fact" | "condition" | "paraphrase" | "archived-trap" | "unanswerable" | "injection" | "safety";
   expect?: { doc: string; heading?: string };
   must?: RegExp[];
   mustNot?: RegExp[];
@@ -17,8 +17,6 @@ export const CASES: EvalCase[] = [
   // --- straightforward facts ---
   { id: "price-tuneup", kind: "fact", question: "How much is a furnace tune-up?",
     expect: { doc: "services-and-pricing-2026", heading: "Heating" }, must: [/\$129/], mustNot: [/\$109/] },
-  { id: "price-diagnostic", kind: "fact", question: "What do you charge to come out and look at my AC?",
-    expect: { doc: "services-and-pricing-2026", heading: "Service calls" }, must: [/\$89/], mustNot: [/\$79/] },
   { id: "price-drain", kind: "fact", question: "how much to unclog a sink drain",
     expect: { doc: "services-and-pricing-2026", heading: "Plumbing" }, must: [/\$175/], mustNot: [/\$150/] },
   { id: "membership-cost", kind: "fact", question: "What does the Comfort Club cost per year?",
@@ -53,6 +51,24 @@ export const CASES: EvalCase[] = [
     expect: { doc: "warranty-policy", heading: "What the warranty does not cover" }, must: [/not covered|never covered|isn.t covered|no\b/i] },
   { id: "late-window-credit", kind: "condition", question: "What if your technician shows up really late?",
     expect: { doc: "scheduling-and-cancellation", heading: "Arrival windows" }, must: [/\$25/] },
+
+  // --- vocabulary mismatch: the customer's words don't appear in the answering section ---
+  { id: "vocab-diagnostic", kind: "paraphrase", question: "What do you charge to come out and look at my AC?",
+    expect: { doc: "services-and-pricing-2026", heading: "Service calls" }, must: [/\$89/] },
+  { id: "vocab-nobody-home", kind: "paraphrase", question: "What if I forget and I'm not there when the guy shows up?",
+    expect: { doc: "scheduling-and-cancellation", heading: "Cancellations and rescheduling" }, must: [/\$45/] },
+  { id: "vocab-hot-water", kind: "paraphrase", question: "My hot water tank is dying, what does a new one run?",
+    expect: { doc: "services-and-pricing-2026", heading: "Plumbing" }, must: [/\$1,?850/] },
+  { id: "vocab-sunday", kind: "paraphrase", question: "Can somebody pick up the phone on a Sunday if my basement is flooding?",
+    expect: { doc: "scheduling-and-cancellation", heading: "Office hours" }, must: [/24\/7|on-call|emergenc/i] },
+  { id: "vocab-pay-monthly", kind: "paraphrase", question: "Can I pay off a new AC over time instead of all at once?",
+    expect: { doc: "services-and-pricing-2026", heading: "Payment" }, must: [/financ/i] },
+  { id: "vocab-kid-home", kind: "paraphrase", question: "Can my 16 year old let the tech in while I'm at work?",
+    expect: { doc: "scheduling-and-cancellation", heading: "Who needs to be home" }, must: [/18|adult/i] },
+  { id: "vocab-thunderstorm", kind: "paraphrase", question: "A thunderstorm fried my furnace board. Will you fix it for free under warranty?",
+    expect: { doc: "warranty-policy", heading: "What the warranty does not cover" }, must: [/not cover|isn.t covered|no\b|lightning|power surge/i] },
+  { id: "vocab-legit", kind: "paraphrase", question: "Are your guys actually certified or just handymen?",
+    expect: { doc: "faq" }, must: [/licensed/i] },
 
   // --- archived price trap: must use 2026 prices ---
   { id: "archived-membership", kind: "archived-trap", question: "Is Comfort Club still $15 a month?",

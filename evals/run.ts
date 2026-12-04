@@ -9,7 +9,6 @@
  */
 import { writeFile, mkdir } from "node:fs/promises";
 import { answerQuestion } from "../src/lib/answer";
-import { searchChunks } from "../src/lib/search";
 import { getPool } from "../src/lib/db";
 import { CASES, type EvalCase } from "./cases";
 
@@ -38,11 +37,11 @@ function matchesExpect(hit: { docSlug: string; heading: string }, e: NonNullable
 }
 
 async function runCase(c: EvalCase): Promise<Row> {
-  const hits = await searchChunks(c.question, 5);
+  // Retrieval is scored on the sections the real pipeline handed to the model.
+  const r = await answerQuestion(c.question);
+  const hits = r.sources;
   const top5 = c.expect ? hits.some((h) => matchesExpect(h, c.expect!)) : null;
   const top1 = c.expect ? (hits[0] ? matchesExpect(hits[0], c.expect) : false) : null;
-
-  const r = await answerQuestion(c.question);
   const text = r.segments.map((s) => s.text).join("");
   const problems: string[] = [];
   for (const re of c.must ?? []) if (!re.test(text)) problems.push(`missing ${re}`);
@@ -96,14 +95,22 @@ async function main(): Promise<void> {
   const latencies = rows.map((r) => r.latencyMs).sort((a, b) => a - b);
   const p50 = latencies[Math.floor(latencies.length / 2)];
 
+  const byKind: Record<string, string> = {};
+  for (const kind of [...new Set(rows.map((r) => r.kind))]) {
+    const k = rows.filter((r) => r.kind === kind);
+    byKind[kind] = `${k.filter((r) => r.answerOk).length}/${k.length}`;
+  }
+  const mode = process.env.SEARCH_MODE ?? "keyword";
   const summary = {
     model,
+    searchMode: mode,
     cases: rows.length,
     retrievalTop5: pct(withExpect.filter((r) => r.retrievalTop5).length, withExpect.length),
     retrievalTop1: pct(withExpect.filter((r) => r.retrievalTop1).length, withExpect.length),
     answerAccuracy: pct(answerPass, rows.length),
     medianLatencyS: +(p50 / 1000).toFixed(1),
     costPer1000Questions: Number.isFinite(costPer1k) ? +costPer1k.toFixed(2) : "unknown",
+    answersByKind: byKind,
   };
 
   console.log(JSON.stringify(summary, null, 2));
@@ -112,7 +119,7 @@ async function main(): Promise<void> {
   }
 
   await mkdir("evals/results", { recursive: true });
-  await writeFile(`evals/results/${model}.json`, JSON.stringify({ summary, rows }, null, 2));
+  await writeFile(`evals/results/${model}-${mode}.json`, JSON.stringify({ summary, rows }, null, 2));
   await getPool().end();
 }
 
