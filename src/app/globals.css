@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: #f5f7f8;
+  --color-card: #ffffff;
+  --color-ink: #1b2632;
+  --color-muted: #5a6573;
+  --color-rule: #dbe1e6;
+  --color-accent: #0e7466;
+  --color-accent-soft: #e3f1ee;
+  --font-sans: var(--font-public-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* The answer arrives once, gently; respects reduced-motion settings. */
+@keyframes ticket-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ticket-in { animation: ticket-in 280ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .ticket-in { animation: none; }
 }

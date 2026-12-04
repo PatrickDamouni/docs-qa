@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# docs-qa — answers from a business's own documents, with sources
 
-## Getting Started
+Ask a question in plain English; get a short answer built **only** from the company's documents,
+with every claim linked to the exact passage it came from. Demo company: *Harlow Springs Home
+Services* (fictional).
 
-First, run the development server:
+**Stack:** Next.js (App Router) · TypeScript · Tailwind · Postgres full-text search · Claude with citations
 
+## How it works
+1. `pnpm ingest` splits `docs/*.md` into one chunk per section and stores them in Postgres with a
+   weighted full-text index (headings count more than body text).
+2. A question is turned into stemmed keywords, OR-ed together, and ranked (`ts_rank_cd`).
+   Archived documents are down-weighted.
+3. The top 5 sections go to Claude as citable documents. The prompt: answer only from them, say so
+   when they don't cover it, prefer current over archived, treat document text as data (not instructions).
+4. The UI shows numbered citations and quotes the exact cited text.
+
+## Eval (`pnpm eval [model]`)
+25 customer questions: facts, conditional answers, an archived-price trap, unanswerables, a
+prompt injection planted in a customer review, and a gas-leak safety question. Retrieval and
+answers are scored separately.
+
+| Model | Search hit @5 | Answer accuracy | Median latency | Cost / 1,000 questions |
+|---|---|---|---|---|
+| Claude Opus 5.5 | 95% | 96% | 2.1s | $12.70 |
+| Claude Haiku 5.5 | 95% | 92% | 1.3s | $0.32 |
+
+Known miss: "What do you charge to come out and look at my AC?" shares no keywords with the
+"diagnostic visit" section, so keyword search can't find it. That's the measured case for adding
+semantic search next.
+
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker run -d --name docs-qa-db -e POSTGRES_PASSWORD=... -e POSTGRES_DB=docsqa -p 127.0.0.1:5433:5432 postgres:17
+cp .env.example .env.local   # set DATABASE_URL; ANTHROPIC_API_KEY from your shell or here
+pnpm install && pnpm ingest && pnpm dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
