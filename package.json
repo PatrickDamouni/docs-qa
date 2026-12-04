@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "ingest": "node --env-file=.env.local --import tsx scripts/ingest.ts",
-    "eval": "node --env-file=.env.local --import tsx evals/run.ts"
+    "eval": "node --env-file=.env.local --import tsx evals/run.ts",
+    "seed:agent": "node --env-file=.env.local --import tsx scripts/seed-agent.ts",
+    "agent:run": "node --env-file=.env.local --import tsx scripts/run-agent.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
