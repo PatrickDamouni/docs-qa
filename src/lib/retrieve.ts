@@ -7,7 +7,8 @@ export type SearchMode = "keyword" | "rewrite";
  * Find the sections to show the model.
  *  - keyword: Postgres full-text search on the question as typed.
  *  - rewrite: first expand the question into document vocabulary with a small model, then
- *             search on question + expansion (fixes "come out and look at my AC" vs "diagnostic visit").
+ *             search with the expansion as a lower-weighted second query (fixes "come out and look at
+ *             my AC" vs "diagnostic visit" without letting generic expansion words take over).
  */
 export type Retrieval = { hits: SearchHit[]; query: string; inputTokens: number; outputTokens: number };
 
@@ -16,6 +17,10 @@ export async function retrieve(question: string, limit: number): Promise<Retriev
   if (mode === "keyword") return { hits: await searchChunks(question, limit), query: question, inputTokens: 0, outputTokens: 0 };
 
   const rw = await rewriteForSearch(question);
-  const query = rw.text ? `${question} ${rw.text}` : question;
-  return { hits: await searchChunks(query, limit), query, inputTokens: rw.inputTokens, outputTokens: rw.outputTokens };
+  return {
+    hits: await searchChunks(question, limit, rw.text),
+    query: rw.text ? `${question} [+ ${rw.text}]` : question,
+    inputTokens: rw.inputTokens,
+    outputTokens: rw.outputTokens,
+  };
 }

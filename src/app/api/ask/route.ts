@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { answerQuestion } from "@/lib/answer";
+import { GroqRateLimitError } from "@/lib/groq";
 
 const Body = z.object({ question: z.string().trim().min(3).max(500) });
 
@@ -45,6 +46,14 @@ export async function POST(req: Request): Promise<NextResponse> {
     );
     return NextResponse.json(result);
   } catch (err) {
+    if (err instanceof GroqRateLimitError) {
+      // Free-tier quota: tell the visitor when to come back instead of a generic error.
+      const minutes = Math.max(1, Math.ceil(err.retryAfterS / 60));
+      return NextResponse.json(
+        { error: `This free demo is at its usage limit. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.` },
+        { status: 503, headers: { "Retry-After": String(err.retryAfterS) } },
+      );
+    }
     if (err instanceof Anthropic.RateLimitError) {
       return NextResponse.json({ error: "The AI service is busy. Try again shortly." }, { status: 503 });
     }
