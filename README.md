@@ -4,6 +4,8 @@ Ask a question in plain English; get a short answer built **only** from the comp
 with every claim linked to the exact passage it came from. Demo company: *Harlow Springs Home
 Services* (fictional).
 
+**Live demo:** https://docs-qa-tau.vercel.app (free-tier model; if it says it is at its usage limit, try again in a few minutes)
+
 **Stack:** Next.js (App Router) · TypeScript · Tailwind · Postgres full-text search (Neon) · Groq gpt-oss-120b (free tier) with code-verified citations · optional Claude path
 
 ## How it works
