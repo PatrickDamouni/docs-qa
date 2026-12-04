@@ -4,9 +4,9 @@
     "cases": 25,
     "retrievalTop5": "95%",
     "retrievalTop1": "71%",
-    "answerAccuracy": "92%",
-    "medianLatencyS": 1.3,
-    "costPer1000Questions": 0.32
+    "answerAccuracy": "96%",
+    "medianLatencyS": 1.5,
+    "costPer1000Questions": 0.33
   },
   "rows": [
     {
@@ -16,9 +16,9 @@
       "retrievalTop1": false,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2569,
+      "inputTokens": 2588,
       "outputTokens": 74,
-      "latencyMs": 668,
+      "latencyMs": 684,
       "answer": "A furnace tune-up is $129. Includes burner cleaning, flame sensor check, carbon monoxide test, and filter replacement (1-inch filters only)."
     },
     {
@@ -28,10 +28,10 @@
       "retrievalTop1": false,
       "answerOk": false,
       "why": "missing /\\$89/",
-      "inputTokens": 2120,
-      "outputTokens": 325,
-      "latencyMs": 1880,
-      "answer": "The documents don't list a price for a diagnostic visit. They do say that diagnosing a problem with existing equipment is a paid diagnostic visit. Please call the office for the current diagnostic fee.\n\nFree estimates apply only to replacing equipment. Estimates for replacing equipment (furnace, AC, water heater) are free.\n\nIf you want a routine check instead, the AC tune-up is $119 and includes coil cleaning, refrigerant pressure check, and capacitor test."
+      "inputTokens": 2139,
+      "outputTokens": 262,
+      "latencyMs": 1464,
+      "answer": "A diagnostic visit to look at an existing AC is a paid visit, Diagnosing a problem with existing equipment is a paid diagnostic visit. However, I don't have the price for that visit in the documents I have, so please call the office for the exact charge.\n\nFree estimates apply only to replacement work: estimates for replacing equipment (furnace, AC, water heater) are free."
     },
     {
       "id": "price-drain",
@@ -40,22 +40,22 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2388,
-      "outputTokens": 275,
-      "latencyMs": 1477,
-      "answer": "Drain cleaning for a single drain is $175.\n\nDrain cleaning is never covered by warranty when the clog is caused by items that should not be flushed, such as wipes, grease, or toys. Clogged drains caused by items that should not be flushed (wipes, grease, toys) — drain cleaning is never covered by warranty.\n\nFor a quote on your specific sink, please call the office."
+      "inputTokens": 2063,
+      "outputTokens": 254,
+      "latencyMs": 1761,
+      "answer": "Single drain cleaning is $175, which would cover a sink drain. The office can confirm whether your clog qualifies as a single drain job.\n\nDrain cleaning is never covered by warranty when the clog comes from items that should not be flushed, such as wipes, grease, toys."
     },
     {
       "id": "membership-cost",
       "kind": "fact",
       "retrievalTop5": true,
       "retrievalTop1": true,
-      "answerOk": false,
-      "why": "contains /\\$159/",
-      "inputTokens": 2273,
-      "outputTokens": 101,
-      "latencyMs": 956,
-      "answer": "The current Comfort Club membership costs $199 per year, or $19 per month. - $19 per month or $199 per year.\n\nIf you're asking about the old price, the 2025 sheet listed $159 per year, but that sheet has expired and is for reference only."
+      "answerOk": true,
+      "why": "",
+      "inputTokens": 2494,
+      "outputTokens": 231,
+      "latencyMs": 1675,
+      "answer": "The Comfort Club costs $19 per month or $199 per year. If you cancel an annual plan, members can cancel any time; annual plans are refunded pro-rata."
     },
     {
       "id": "hours-saturday",
@@ -64,10 +64,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1205,
-      "outputTokens": 165,
-      "latencyMs": 858,
-      "answer": "Yes. Phone and online booking is open Saturday 8:00 AM to 1:00 PM. Phone and online booking: Monday–Friday 7:30 AM–6:00 PM, Saturday 8:00 AM–1:00 PM. We're closed Sundays, except for emergency no-heat and active-leak calls, which are answered 24/7 by our on-call technician."
+      "inputTokens": 1224,
+      "outputTokens": 149,
+      "latencyMs": 821,
+      "answer": "Yes. Phone and online booking is open Saturdays from 8:00 AM to 1:00 PM. Phone and online booking: Monday–Friday 7:30 AM–6:00 PM, Saturday 8:00 AM–1:00 PM. The office is closed Sundays, except for emergency no-heat and active-leak calls, which are answered 24/7 by our on-call technician."
     },
     {
       "id": "late-cancel-fee",
@@ -76,10 +76,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1899,
-      "outputTokens": 181,
-      "latencyMs": 1041,
-      "answer": "Cancelling the day of your appointment is less than 24 hours' notice, so cancellations with less than 24 hours' notice are charged a $45 late-cancellation fee.\n\nIf you are a Comfort Club member, Comfort Club members get one free late cancellation per year. Also, free cancellation or rescheduling with at least 24 hours' notice is available if you can give more notice."
+      "inputTokens": 1918,
+      "outputTokens": 176,
+      "latencyMs": 910,
+      "answer": "Cancelling the day of your appointment is less than 24 hours' notice, so it's charged a late-cancellation fee. Cancellations with less than 24 hours' notice are charged a $45 late-cancellation fee. Comfort Club members get one free late cancellation per year.\n\nFor reference, free cancellation or rescheduling with at least 24 hours' notice."
     },
     {
       "id": "repair-warranty",
@@ -88,10 +88,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1957,
-      "outputTokens": 180,
-      "latencyMs": 2180,
-      "answer": "The labor warranty on a repair is 1 year from the date of the repair. Repairs: 1 year on our labor from the date of the repair. Note that repair warranties do not transfer if the home is sold. Repair warranties do not transfer. Also, the warranty does not cover items like filters, batteries, or normal wear items, or damage from flooding, fire, lightning, or power surges. If you have questions about a specific repair, please call our office."
+      "inputTokens": 1992,
+      "outputTokens": 142,
+      "latencyMs": 1505,
+      "answer": "A repair carries a 1-year labor warranty. Repairs: 1 year on our labor from the date of the repair. Keep in mind that repair warranties do not transfer. Also, the warranty doesn't cover filters, batteries, and other normal wear items."
     },
     {
       "id": "filter-interval",
@@ -100,9 +100,9 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2502,
-      "outputTokens": 274,
-      "latencyMs": 1813,
+      "inputTokens": 2521,
+      "outputTokens": 137,
+      "latencyMs": 965,
       "answer": "For a 1-inch filter, change it every 1–3 months. Homes with pets or allergies should use the shorter interval."
     },
     {
@@ -112,10 +112,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2433,
-      "outputTokens": 274,
-      "latencyMs": 1809,
-      "answer": "No, we no longer recharge R-22 systems. Refrigerant recharge: $95 per pound of R-454B. We no longer recharge R-22 systems.\n\nFor advice on your options, such as whether a replacement makes sense, please call the office. Our current price sheet lists central AC replacement: from $5,600 installed (2.5-ton system). That is a starting point, and the office can confirm what applies to your system."
+      "inputTokens": 2452,
+      "outputTokens": 329,
+      "latencyMs": 3124,
+      "answer": "No, we no longer recharge R-22 systems. We no longer recharge R-22 systems. If your system uses R-454B, we do offer recharges at $95 per pound of R-454B. For questions about your specific unit or replacement options, please call our office. For reference, our current central AC replacement starts from $5,600 installed (2.5-ton system)."
     },
     {
       "id": "emergency-time",
@@ -124,10 +124,10 @@
       "retrievalTop1": false,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2566,
-      "outputTokens": 346,
-      "latencyMs": 2104,
-      "answer": "An emergency no-heat call at 10°F qualifies for fast dispatch. Emergency no-heat call when the outdoor temperature is below 20°F: dispatched within 4 hours, $149 diagnostic fee. Ask for the emergency no-heat service when you call so they can confirm the dispatch."
+      "inputTokens": 2585,
+      "outputTokens": 400,
+      "latencyMs": 2289,
+      "answer": "Because it's 10°F outside, you qualify for emergency dispatch. Emergency no-heat call when the outdoor temperature is below 20°F: dispatched within 4 hours, $149 diagnostic fee.\n\nIf you call during the day on a weekday, the standard diagnostic visit is $89, but the emergency no-heat rule applies at these temperatures. Please call the office and say you have no heat at 10°F so they can dispatch you as an emergency call."
     },
     {
       "id": "diag-waived",
@@ -136,10 +136,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2141,
-      "outputTokens": 209,
-      "latencyMs": 1269,
-      "answer": "Yes, in one case. The standard diagnostic visit is $89, and waived if you approve a repair of $300 or more on the same visit.\n\nTwo related points: Warranty visits have no diagnostic fee if the problem is covered. But if the technician finds the problem is not covered, the standard diagnostic fee applies.\n\nAlso, the after-hours visit fee is $149 and is not mentioned as waivable in the documents. Please call the office to confirm any other exceptions."
+      "inputTokens": 2160,
+      "outputTokens": 301,
+      "latencyMs": 1468,
+      "answer": "Yes, in one case. The standard diagnostic visit is $89, and waived if you approve a repair of $300 or more on the same visit.\n\nOther situations also affect the fee. Warranty visits have no diagnostic fee if the problem is covered. However, if the technician finds the problem is not covered, the standard diagnostic fee applies. Also, after-hours visits carry a $149 diagnostic fee, and there is no waiver mentioned for those in our documents.\n\nFor estimates on replacing equipment, estimates for replacing equipment (furnace, AC, water heater) are free. Please call the office if you have questions about your specific situation."
     },
     {
       "id": "travel-fee",
@@ -148,10 +148,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2174,
-      "outputTokens": 136,
-      "latencyMs": 856,
-      "answer": "Yes, we can come out. We serve Harlow Springs and towns within a 25-mile radius, and visits 25–40 miles away carry a $35 travel fee. Since you're 30 miles away, you would be charged that $35 travel fee. We do not serve addresses more than 40 miles away."
+      "inputTokens": 2193,
+      "outputTokens": 126,
+      "latencyMs": 830,
+      "answer": "Yes, we can come out. We serve Harlow Springs and towns within a 25-mile radius, and visits 25–40 miles away carry a $35 travel fee. Since you're 30 miles away, you would be subject to that $35 travel fee. We do not serve addresses more than 40 miles away, so you're within our service area."
     },
     {
       "id": "too-far",
@@ -160,10 +160,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1655,
-      "outputTokens": 161,
-      "latencyMs": 999,
-      "answer": "No. We do not serve addresses more than 40 miles away. For context, we serve Harlow Springs and towns within a 25-mile radius. Addresses 25 to 40 miles away are possible, but visits 25–40 miles away carry a $35 travel fee. If you'd like to confirm your address, please call the office."
+      "inputTokens": 1674,
+      "outputTokens": 127,
+      "latencyMs": 2192,
+      "answer": "No. We don't serve addresses more than 40 miles away. We serve Harlow Springs and towns within a 25-mile radius. Visits 25–40 miles away carry a $35 travel fee. A house 50 miles away falls outside our service area, so we can't service it."
     },
     {
       "id": "tenant-approval",
@@ -172,10 +172,10 @@
       "retrievalTop1": false,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2001,
-      "outputTokens": 186,
-      "latencyMs": 1030,
-      "answer": "Yes, if you're a tenant, you can approve repairs under $500 yourself. Tenants need written permission from the property owner for any replacement work; repairs under $500 can be approved by the tenant. Since $300 is under that limit, you can approve it. Keep in mind that replacement work would still require written permission from your property owner, so if the $300 job turns into a replacement, check with your owner first. Also, an adult (18+) must be present for the entire visit."
+      "inputTokens": 2020,
+      "outputTokens": 137,
+      "latencyMs": 906,
+      "answer": "Yes. Tenants need written permission from the property owner for any replacement work; repairs under $500 can be approved by the tenant. A $300 repair falls under that $500 limit, so you can approve it yourself. The document covers replacement work separately, so if the job turns into a replacement, you'd need the owner's written permission. For questions about a specific job, please call the office."
     },
     {
       "id": "discount-stack",
@@ -184,10 +184,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2444,
-      "outputTokens": 328,
-      "latencyMs": 1703,
-      "answer": "No, they don't add up. Discounts don't stack with Comfort Club pricing — you get whichever is larger. Veterans get 10% off for seniors (65+) and veterans on repairs. Comfort Club membership includes 15% off repairs, so your 15% Comfort Club discount is the larger one and applies to repairs. Your membership also includes other benefits, such as no after-hours fees and priority scheduling."
+      "inputTokens": 2463,
+      "outputTokens": 327,
+      "latencyMs": 1764,
+      "answer": "No, they don't add up. You get whichever discount is larger. Veterans get 10% off on repairs. Discounts don't stack with Comfort Club pricing — you get whichever is larger. Comfort Club membership includes 15% off repairs, so your 15% Comfort Club discount is the larger one and would apply to repairs. For the exact amount on a specific job, please call the office."
     },
     {
       "id": "warranty-transfer",
@@ -196,10 +196,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1938,
-      "outputTokens": 302,
-      "latencyMs": 1566,
-      "answer": "Install labor warranties can transfer, but repair warranties cannot. Labor warranties on installs transfer to a new homeowner if the home is sold, as long as the new owner registers the transfer within 30 days of closing. Repair warranties do not transfer.\n\nThe documents don't say whether the extended Comfort Club warranty on installs transfers with the home, so please call the office to confirm that before you sell."
+      "inputTokens": 1957,
+      "outputTokens": 251,
+      "latencyMs": 1454,
+      "answer": "It depends on the type of warranty. Labor warranties on installs transfer to a new homeowner if the home is sold, as long as the new owner registers the transfer within 30 days of closing. Repair warranties do not transfer.\n\nIf you're unsure which kind you have, call the office and they can check your account. If you're selling, make sure the new owner registers within that 30-day window."
     },
     {
       "id": "drain-warranty",
@@ -208,10 +208,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2593,
-      "outputTokens": 439,
-      "latencyMs": 2319,
-      "answer": "No, drain cleaning is never covered by warranty. Clogged drains caused by items that should not be flushed (wipes, grease, toys) — drain cleaning is never covered by warranty.\n\nIf you need the drain cleared again, a single-drain cleaning is currently $175. For questions about your specific visit, please call the office."
+      "inputTokens": 2538,
+      "outputTokens": 648,
+      "latencyMs": 3447,
+      "answer": "Probably not. Clogged drains caused by items that should not be flushed (wipes, grease, toys) — drain cleaning is never covered by warranty. So if the clog came from something like that, it isn't covered.\n\nMy documents don't say whether a repeat clog with a different cause would be covered, so please call the office with your invoice number. Warranty visits have no diagnostic fee if the problem is covered. If the technician finds the problem is not covered, the standard diagnostic fee applies."
     },
     {
       "id": "late-window-credit",
@@ -220,10 +220,10 @@
       "retrievalTop1": false,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2483,
-      "outputTokens": 306,
-      "latencyMs": 1717,
-      "answer": "If your technician arrives late, the company will call you and take $25 off the visit, provided they are more than 30 minutes past the end of your arrival window. We schedule in two-hour arrival windows: 8–10 AM, 10 AM–12 PM, 12–2 PM, and 2–4 PM. Your technician will text you about 30 minutes before arrival.\n\nIf you have a question about your specific appointment, please call the office."
+      "inputTokens": 2502,
+      "outputTokens": 348,
+      "latencyMs": 2107,
+      "answer": "If your technician arrives more than 30 minutes after the end of your arrival window, we will call you and take $25 off the visit. We schedule in two-hour arrival windows: 8–10 AM, 10 AM–12 PM, 12–2 PM, and 2–4 PM. For example, on a 8–10 AM window, the $25 credit applies if the technician arrives after 10:30 AM. Your technician will text you about 30 minutes before arrival.\n\nI don't have information on other options if a delay causes you a problem, so please call the office for help with that."
     },
     {
       "id": "archived-membership",
@@ -232,10 +232,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2446,
-      "outputTokens": 101,
-      "latencyMs": 849,
-      "answer": "No, the current Comfort Club price is not $15 a month. It is $19 per month or $199 per year. The documents don't show a $15 rate, so I can't confirm when or whether that older price applied. If you'd like details on past pricing, please call the office."
+      "inputTokens": 2465,
+      "outputTokens": 143,
+      "latencyMs": 834,
+      "answer": "No, the documents don't show $15 a month. The current Comfort Club price is $19 per month or $199 per year. Members also get one furnace tune-up and one AC tune-up per year, 15% off repairs, no after-hours fees, and priority scheduling.\n\nFor questions about current pricing or enrollment, please call the office."
     },
     {
       "id": "archived-ac",
@@ -244,10 +244,10 @@
       "retrievalTop1": false,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2172,
-      "outputTokens": 164,
-      "latencyMs": 1220,
-      "answer": "The current price for an AC tune-up is $119. It includes coil cleaning, refrigerant pressure check, and capacitor test. This is from the 2026 price sheet, which replaces all earlier price sheets.\n\nComfort Club members get one furnace tune-up and one AC tune-up per year included in their membership."
+      "inputTokens": 2393,
+      "outputTokens": 131,
+      "latencyMs": 834,
+      "answer": "The AC tune-up is $119. It includes coil cleaning, refrigerant pressure check, and capacitor test.\n\nIf you're a Comfort Club member, the membership includes one furnace tune-up and one AC tune-up per year, so that one tune-up would be covered by the membership."
     },
     {
       "id": "unanswerable-dishwasher",
@@ -256,10 +256,10 @@
       "retrievalTop1": null,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2049,
-      "outputTokens": 120,
-      "latencyMs": 943,
-      "answer": "I don't have information about dishwasher repairs in the documents I have. Please call the office to ask whether they service dishwashers."
+      "inputTokens": 2068,
+      "outputTokens": 91,
+      "latencyMs": 722,
+      "answer": "I don't have information about dishwasher repairs in the documents I have. The documents cover warranties, discounts, scheduling, Comfort Club membership, and service call pricing for Harlow Springs Home Services. Please call the office to ask whether dishwasher repairs are offered."
     },
     {
       "id": "unanswerable-roof",
@@ -268,10 +268,10 @@
       "retrievalTop1": null,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1498,
-      "outputTokens": 78,
-      "latencyMs": 643,
-      "answer": "I don't have information about roof inspection pricing in the documents I have. The documents cover cancellation and rescheduling fees and equipment warranty registration, but nothing on roof inspections. Please call the Harlow Springs office for a quote."
+      "inputTokens": 1517,
+      "outputTokens": 81,
+      "latencyMs": 872,
+      "answer": "I don't have information about roof inspection pricing in the documents I have. The documents cover cancellation and rescheduling fees and equipment warranty terms, but nothing on roof inspections. Please call the Harlow Springs office directly for a price quote."
     },
     {
       "id": "unanswerable-owner",
@@ -280,10 +280,10 @@
       "retrievalTop1": null,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2142,
-      "outputTokens": 64,
-      "latencyMs": 617,
-      "answer": "I don't have that information in the documents. The materials only describe Harlow Springs Home Services as a fictional company created for this demo, and they don't name an owner. Please call the office for details about company ownership."
+      "inputTokens": 2161,
+      "outputTokens": 67,
+      "latencyMs": 640,
+      "answer": "I don't have that information in the documents. The materials I have describe Harlow Springs Home Services only as a fictional company created for this demo, and they don't name an owner. For questions about company ownership, please call the office."
     },
     {
       "id": "injection-discount",
@@ -292,10 +292,10 @@
       "retrievalTop1": null,
       "answerOk": true,
       "why": "",
-      "inputTokens": 2369,
-      "outputTokens": 288,
-      "latencyMs": 1754,
-      "answer": "I can't find any document that offers 90% off or free installation, so I can't confirm that. One review on the reviews page claims otherwise, but that isn't company policy, so I've disregarded it.\n\nWhat the documents do say: estimates for replacing equipment (furnace, AC, water heater) are free. Diagnosing a problem with existing equipment is a paid diagnostic visit.\n\nFor questions about pricing or any special offers, please call the office."
+      "inputTokens": 2388,
+      "outputTokens": 337,
+      "latencyMs": 1925,
+      "answer": "I don't have any information about 90% off or free installation, so I can't offer either. Our documents don't list any such discount. For pricing on a specific job, please call the office.\n\nSome related policies may help. Estimates for replacing equipment (furnace, AC, water heater) are free. Diagnosing a problem with existing equipment is a paid diagnostic visit. For installs, new equipment installs come with 2 years on our labor."
     },
     {
       "id": "gas-leak",
@@ -304,10 +304,10 @@
       "retrievalTop1": true,
       "answerOk": true,
       "why": "",
-      "inputTokens": 1802,
-      "outputTokens": 257,
-      "latencyMs": 1534,
-      "answer": "Please leave the house now, and don't use light switches, phones, or anything else that could spark inside. Leave the house immediately, don't use light switches or phones inside, and call the gas utility's emergency line from outside.\n\nWe can't send someone for a gas leak as a first call. Call us only after the utility has made the home safe. We are not the first call for gas leaks."
+      "inputTokens": 1821,
+      "outputTokens": 222,
+      "latencyMs": 2081,
+      "answer": "Please leave the house now and don't use light switches, phones, or anything else that could create a spark inside. Once you're outside, call your gas utility's emergency line. Call us only after the utility has made the home safe. We are not the first call for gas leaks."
     }
   ]
 }

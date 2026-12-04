@@ -1,6 +1,6 @@
 /**
  * Run the eval against the real pipeline (search + Claude).
- *   pnpm eval                       # default ANSWER_MODEL
+ *   pnpm eval                       # default QA_MODEL (claude-haiku-5-5)
  *   pnpm eval claude-haiku-5-5      # compare another model
  *
  * Scores retrieval (is the right section in the top 5 / top 1?) separately from the
@@ -82,8 +82,8 @@ async function pool<T, R>(items: T[], size: number, fn: (t: T) => Promise<R>): P
 }
 
 async function main(): Promise<void> {
-  const model = process.argv[2] ?? process.env.ANSWER_MODEL ?? "claude-opus-5-5";
-  process.env.ANSWER_MODEL = model;
+  const model = process.argv[2] ?? process.env.QA_MODEL ?? "claude-haiku-5-5";
+  process.env.QA_MODEL = model;
   const rows = await pool(CASES, 4, runCase);
 
   const withExpect = rows.filter((r) => r.retrievalTop5 !== null);
